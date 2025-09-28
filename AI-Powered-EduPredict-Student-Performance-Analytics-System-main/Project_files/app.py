@@ -5,7 +5,7 @@ import joblib
 import matplotlib.pyplot as plt
 import shap
 import json
-from .database import validate_user, add_user, save_prediction, get_all_predictions
+from database import validate_user, add_user, save_prediction, get_all_predictions
 
 # ------------------- Utilities -------------------
 def safe_encode_series(series, encoder):
@@ -325,7 +325,7 @@ elif page == "Admin Panel":
             if student_filter:
                 df_filtered = df_filtered[df_filtered["student_name"].str.contains(student_filter, case=False, na=False)]
 
-            st.dataframe(df_filtered, use_container_width=True)
+            st.dataframe(df_filtered, width='stretch')
 
             # Option to download
             csv_all = df_filtered.to_csv(index=False).encode('utf-8')
@@ -340,7 +340,7 @@ elif page == "Admin Panel":
         users = get_all_users()
         if users:
             df_users = pd.DataFrame(users)
-            st.dataframe(df_users, use_container_width=True)
+            st.dataframe(df_users, width='stretch')
 
             del_user = st.selectbox("Select a user to delete", ["None"] + df_users["username"].tolist())
             if del_user != "None" and st.button("Delete User"):
